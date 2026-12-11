@@ -1,0 +1,38 @@
+{
+  "cbom-x86": {
+    "rules": {
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-UNDECLARED-ASSET": 134,
+      "CBOM-PHANTOM-ASSET": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1
+    },
+    "missing_expected": [],
+    "examples": [
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY: libtomcrypt: libtomcrypt  (static) in /usr/sbin/dropbear is not declared in the SBOM",
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY: libtommath: libtommath  (static) in /usr/sbin/dropbear is not declared in the SBOM",
+      "CBOM-PHANTOM-ASSET: OpenSSL 3 TLS stack: Declared crypto asset 'OpenSSL 3 TLS stack' not found in the image"
+    ]
+  },
+  "aibom-wyoming": {
+    "rules": {
+      "AIBOM-UNDECLARED-MODEL": 4,
+      "AIBOM-HASH-MISMATCH": 1,
+      "AIBOM-MODEL-METADATA-MISSING": 1,
+      "AIBOM-PHANTOM-MODEL": 1,
+      "AIBOM-UNDECLARED-RUNTIME": 1
+    },
+    "missing_expected": [],
+    "examples": [
+      "AIBOM-UNDECLARED-MODEL: /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/embedding_model.tflite: tflite model /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/embedding_model.tflite (1,330,312 bytes) is not declared in any BOM",
+      "AIBOM-HASH-MISMATCH: hey_jarvis.tflite: declared sha256 0000000000000000\u2026 differs from /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/hey_jarvis.tflite",
+      "AIBOM-UNDECLARED-MODEL: /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/hey_mycroft.tflite: tflite model /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/hey_mycroft.tflite (860,300 bytes) is not declared in any BOM",
+      "AIBOM-UNDECLARED-MODEL: /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/hey_rhasspy.tflite: tflite model /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/hey_rhasspy.tflite (416,140 bytes) is not declared in any BOM",
+      "AIBOM-UNDECLARED-MODEL: /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/melspectrogram.tflite: tflite model /usr/src/.venv/lib/python3.11/site-packages/pyopen_wakeword/models/melspectrogram.tflite (1,092,516 bytes) is not declared in any BOM",
+      "AIBOM-MODEL-METADATA-MISSING: okay_nabu.tflite: declared model lacks: hash, version, license, modelCard, supplier",
+      "AIBOM-PHANTOM-MODEL: hey_google.tflite: declared model 'hey_google.tflite' not found in the image"
+    ]
+  }
+}

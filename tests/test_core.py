@@ -213,6 +213,22 @@ def test_private_key_material_not_in_report(image):
     assert "BEGIN PRIVATE KEY" not in blob and "MII" not in blob
 
 
+def test_enriched_bom_keeps_declared_identifiers(tmp_path):
+    from tribom.report import enriched_cyclonedx
+
+    db = apk_db([("grub2", "2.12-r1", "GPL-3.0-or-later", {"/usr/sbin/grub-bios-setup": b"x"}, []),
+                 ("kmod-nf-nat", "6.12.112-r1", "GPL-2.0-only", {"/lib/modules/nf_nat.ko": b"y"}, [])])
+    fs = bytes_fs({"/lib/apk/db/installed": db, "/usr/sbin/grub-bios-setup": b"x", "/lib/modules/nf_nat.ko": b"y"})
+    sbom = write(tmp_path, "s.json", cdx([
+        {"type": "application", "name": "grub2", "version": "2.12", "cpe": "cpe:/a:gnu:grub2:2.12"},
+        {"type": "application", "name": "kmod-nf-nat", "version": "6.12.112", "cpe": "cpe:/o:linux:linux_kernel:6.12.112"},
+    ]))
+    bom = enriched_cyclonedx(run("t.tar", sbom, fs=fs))
+    by = {c["name"]: c for c in bom["components"]}
+    assert by["grub2"]["cpe"] == "cpe:/a:gnu:grub2:2.12"  # vendor identifier preserved
+    assert "cpe" not in by["kmod-nf-nat"]  # kernel CPE is not fanned out onto every module
+
+
 def test_reports_are_valid(image, tmp_path):
     from tribom.report import write_all
 

@@ -1,0 +1,35 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T00:00:00Z",
+    "authors": [{"name": "TriBOM example (hand-written declaration, not published by the image maintainers)"}],
+    "component": {"type": "container", "name": "rhasspy/wyoming-openwakeword"}
+  },
+  "components": [
+    {
+      "type": "machine-learning-model", "bom-ref": "alexa", "name": "alexa.tflite", "version": "0.1",
+      "supplier": {"name": "openWakeWord project"},
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "7333a317a790070a7f3432b81d9439c779481cc4ebd67c73da7174ea3cf48397"}],
+      "modelCard": {"modelParameters": {"task": "wake-word detection"}}
+    },
+    {
+      "type": "machine-learning-model", "bom-ref": "hey_jarvis", "name": "hey_jarvis.tflite", "version": "0.1",
+      "supplier": {"name": "openWakeWord project"},
+      "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "0000000000000000000000000000000000000000000000000000000000000000"}],
+      "modelCard": {"modelParameters": {"task": "wake-word detection"}}
+    },
+    {
+      "type": "machine-learning-model", "bom-ref": "okay_nabu", "name": "okay_nabu.tflite"
+    },
+    {
+      "type": "machine-learning-model", "bom-ref": "hey_google", "name": "hey_google.tflite", "version": "1.0",
+      "supplier": {"name": "example"}, "licenses": [{"license": {"id": "Apache-2.0"}}],
+      "hashes": [{"alg": "SHA-256", "content": "1111111111111111111111111111111111111111111111111111111111111111"}],
+      "modelCard": {"modelParameters": {"task": "wake-word detection"}}
+    }
+  ]
+}

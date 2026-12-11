@@ -1,0 +1,58 @@
+{
+  "theia_image": "ghcr.io/cbomkit/cbomkit-theia@sha256:97ccaa5c0dea08a324b873b9a1bbbe3e639e3fa47e8c163e9292b70faed54314",
+  "images": [
+    {
+      "id": "x86-64@25.12.6",
+      "theia_components": 1443,
+      "theia_by_type": {
+        "key:public-key": 242,
+        "key:private-key": 6,
+        "algorithm": 956,
+        "certificate": 239
+      },
+      "tribom_crypto_assets": {
+        "public-key": 2,
+        "certificate": 121,
+        "library": 5,
+        "algorithm": 14,
+        "config": 2
+      }
+    },
+    {
+      "id": "ramips-netgear_r6220@25.12.6",
+      "theia_components": 1444,
+      "theia_by_type": {
+        "algorithm": 956,
+        "key:public-key": 242,
+        "certificate": 239,
+        "key:private-key": 6,
+        "key:key": 1
+      },
+      "tribom_crypto_assets": {
+        "public-key": 2,
+        "certificate": 121,
+        "library": 6,
+        "algorithm": 23,
+        "config": 2
+      }
+    },
+    {
+      "id": "ath79-archer-c7-v5@25.12.6",
+      "theia_components": 1444,
+      "theia_by_type": {
+        "key:public-key": 242,
+        "key:private-key": 6,
+        "key:key": 1,
+        "algorithm": 956,
+        "certificate": 239
+      },
+      "tribom_crypto_assets": {
+        "public-key": 2,
+        "certificate": 121,
+        "library": 6,
+        "algorithm": 19,
+        "config": 2
+      }
+    }
+  ]
+}

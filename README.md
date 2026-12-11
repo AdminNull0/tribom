@@ -68,7 +68,29 @@ python bench/fetch.py --dest corpus                 # official OpenWrt images + 
 python bench/run_bench.py --corpus corpus           # per-image reports + mutation benchmark
 python bench/baselines.py --corpus corpus           # Syft / Trivy / Grype / sbomqs comparisons (Docker)
 python bench/aibom_eval.py                          # AI-BOM evaluation on public edge-AI container images
+python bench/manifest_check.py --corpus corpus      # extraction validity vs OpenWrt's own build manifests
+python bench/cbom_baseline.py --corpus corpus       # CBOMkit-theia CBOM baseline (Docker)
+python examples/run_examples.py                     # declared CBOM / AI-BOM examples with known faults
+python -m pytest -q tests                           # 14 unit tests
 ```
+
+### Examples
+
+`examples/` holds two declared BOMs written for real images, each with deliberate faults whose expected findings
+are listed in `examples/README.md`: a CBOM for OpenWrt x86/64 25.12.6 and an AI-BOM for
+`rhasspy/wyoming-openwakeword`. `examples/run_examples.py` checks that every expected finding is reported;
+outputs are in `examples/out/`.
+
+### Validity checks
+
+- **Independent ground truth.** OpenWrt writes a `.manifest` (package + version) next to each image from its build
+  system. TriBOM's package extraction agrees with it on 769/769 packages across the 6 image-level manifests, and on
+  all 6 router images the packages absent from the target-level manifest are exactly the MISSING findings
+  (`bench/results/manifest_check.json`).
+- **CBOM baseline.** CBOMkit-theia on x86/64 25.12.6 reports 6 private keys (all PEM header strings inside
+  `libmbedcrypto`) and 239 certificates (the 121-certificate trust store counted under two paths); TriBOM reports
+  121 certificates, 0 private keys, 5 crypto libraries and 14 compiled-in algorithms
+  (`bench/results/cbom_baseline.json`).
 
 Committed results live in `bench/results/`. The paper reports the numbers from these files.
 
@@ -89,7 +111,11 @@ each checked against the SBOM OpenWrt publishes for it:
 - **AI-BOM:** in `rhasspy/wyoming-openwakeword` and Frigate, TriBOM finds 7 and 6 deployed models plus their
   runtimes; Syft-generated SBOMs of the same images list 0 models.
 
-Full numbers: `bench/results/corpus_summary.json`, `mutation_results.json`, `aibom_eval.json`, `baselines.json`.
+- **Vulnerability matching:** Grype on the vendor SBOM returns 72,702 matches (kernel CPE copied onto kernel
+  modules); on TriBOM's evidence-derived SBOM, 2,765 matches covering 2,719 unique vulnerabilities (vendor SBOM: 2,716), a 26x smaller triage queue.
+
+Full numbers: `bench/results/corpus_summary.json`, `mutation_results.json`, `aibom_eval.json`, `baselines.json`,
+`manifest_check.json`, `cbom_baseline.json`. Paper and pitch video: see the SafeIoT Hackathon submission.
 
 ## Extending
 

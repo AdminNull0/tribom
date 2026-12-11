@@ -1,0 +1,32 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-11T00:00:00Z",
+    "authors": [{"name": "TriBOM example (hand-written declaration, not published by OpenWrt)"}],
+    "component": {"type": "firmware", "name": "openwrt-25.12.6-x86-64-rootfs"}
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset", "bom-ref": "apk-signing-key", "name": "OpenWrt 25.12 apk signing key",
+      "cryptoProperties": {"assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {"type": "public-key", "size": 256, "format": "PEM"}},
+      "hashes": [{"alg": "SHA-256", "content": "9b8e6b6350182ceacc2c0bb70717c426ab441c1ba329353f387ce031c23630b5"}]
+    },
+    {
+      "type": "cryptographic-asset", "bom-ref": "asu-key", "name": "Attended sysupgrade CA key",
+      "cryptoProperties": {"assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {"type": "public-key", "size": 256, "format": "signify"}},
+      "hashes": [{"alg": "SHA-256", "content": "381b8f78e3604ad0f7e15e7d19f38e2ef0c617e42fedcd1c7b6a9ee6c7d89237"}]
+    },
+    {
+      "type": "cryptographic-asset", "bom-ref": "ssh-ed25519", "name": "ssh-ed25519",
+      "cryptoProperties": {"assetType": "algorithm", "algorithmProperties": {"primitive": "signature"}}
+    },
+    {
+      "type": "cryptographic-asset", "bom-ref": "openssl-tls", "name": "OpenSSL 3 TLS stack",
+      "cryptoProperties": {"assetType": "protocol"}
+    }
+  ]
+}
