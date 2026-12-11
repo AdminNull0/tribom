@@ -1,0 +1,11 @@
+{
+  "_comment": "Real, publicly downloadable firmware images and the vendor-published CycloneDX SBOM of the same build. Every file is checked against the release's official sha256sums before use.",
+  "base_urls": ["https://downloads.openwrt.org/releases/{release}/targets/{target}/", "https://archive.openwrt.org/releases/{release}/targets/{target}/"],
+  "releases": ["23.05.6", "24.10.8", "25.12.6"],
+  "images": [
+    {"id": "x86-64", "target": "x86/64", "image": ["openwrt-{release}-x86-64-rootfs.tar.gz", "openwrt-{release}-x86-64-generic-targz-rootfs.tar.gz"], "sbom": "openwrt-{release}-x86-64.bom.cdx.json", "kind": "rootfs-tar"},
+    {"id": "armsr-armv8", "target": "armsr/armv8", "image": ["openwrt-{release}-armsr-armv8-rootfs.tar.gz", "openwrt-{release}-armsr-armv8-generic-targz-rootfs.tar.gz"], "sbom": "openwrt-{release}-armsr-armv8.bom.cdx.json", "kind": "rootfs-tar"},
+    {"id": "ramips-netgear_r6220", "target": "ramips/mt7621", "image": ["openwrt-{release}-ramips-mt7621-netgear_r6220-squashfs-sysupgrade.bin"], "sbom": "openwrt-{release}-ramips-mt7621.bom.cdx.json", "kind": "router-squashfs"},
+    {"id": "ath79-archer-c7-v5", "target": "ath79/generic", "image": ["openwrt-{release}-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"], "sbom": "openwrt-{release}-ath79-generic.bom.cdx.json", "kind": "router-squashfs"}
+  ]
+}

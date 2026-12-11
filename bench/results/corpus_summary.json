@@ -1,0 +1,950 @@
+[
+  {
+    "firmware": "openwrt-23.05.6-x86-64-rootfs.tar.gz",
+    "sbom": "openwrt-23.05.6-x86-64.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 127,
+    "elf_files": 146,
+    "sbom_stats": {
+      "declared_software": 127,
+      "installed_packages": 127,
+      "matched": 127,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 146,
+      "files_integrity_checked": 39,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 1,
+      "certificate": 152,
+      "library": 5,
+      "algorithm": 16,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 180,
+    "by_bom": {
+      "SBOM": 167,
+      "CBOM": 13
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 8,
+      "medium": 108,
+      "low": 49,
+      "info": 15
+    },
+    "by_status": {
+      "unverifiable": 13,
+      "confirmed": 154,
+      "needs-review": 13
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 6,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-MISSING": 1,
+      "SBOM-LICENSE-NOT-SPDX": 39,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 103,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 13
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 7.339,
+      "sbom_s": 0.116,
+      "cbom_s": 5.548,
+      "aibom_s": 0.095,
+      "total_s": 13.097
+    },
+    "id": "x86-64@23.05.6",
+    "release": "23.05.6",
+    "target": "x86/64",
+    "kind": "rootfs-tar",
+    "image_sha256": "79add2eb647ff03d838cc25cc9d0f923fb9aba1e6e738198034d02ca5a2a8622",
+    "sbom_sha256": "a941710d0ab7c76c4f3cfceaf3886547e981d18e2af609e13d5d7ded134eeb6e",
+    "wall_s": 13.1
+  },
+  {
+    "firmware": "openwrt-23.05.6-armsr-armv8-rootfs.tar.gz",
+    "sbom": "openwrt-23.05.6-armsr-armv8.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 122,
+    "elf_files": 140,
+    "sbom_stats": {
+      "declared_software": 122,
+      "installed_packages": 122,
+      "matched": 122,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 140,
+      "files_integrity_checked": 39,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 1,
+      "certificate": 152,
+      "library": 5,
+      "algorithm": 16,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 175,
+    "by_bom": {
+      "SBOM": 162,
+      "CBOM": 13
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 8,
+      "medium": 106,
+      "low": 48,
+      "info": 13
+    },
+    "by_status": {
+      "unverifiable": 11,
+      "confirmed": 151,
+      "needs-review": 13
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 6,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-MISSING": 1,
+      "SBOM-LICENSE-NOT-SPDX": 38,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 101,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 11
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 8.351,
+      "sbom_s": 0.121,
+      "cbom_s": 5.913,
+      "aibom_s": 0.132,
+      "total_s": 14.517
+    },
+    "id": "armsr-armv8@23.05.6",
+    "release": "23.05.6",
+    "target": "armsr/armv8",
+    "kind": "rootfs-tar",
+    "image_sha256": "fb6c6b8adc739e48f7857024b2d36ae9c16089164838a01721cd43558696eb5e",
+    "sbom_sha256": "0947f621c82ce06ebc83622bc442f1f5e3e5d2f5ee90725f9245503fb282808c",
+    "wall_s": 14.52
+  },
+  {
+    "firmware": "openwrt-23.05.6-ramips-mt7621-netgear_r6220-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-23.05.6-ramips-mt7621.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 143,
+    "elf_files": 163,
+    "sbom_stats": {
+      "declared_software": 116,
+      "installed_packages": 143,
+      "matched": 115,
+      "phantom": 1,
+      "missing": 28,
+      "elf_files": 163,
+      "files_integrity_checked": 38,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "certificate": 152,
+      "public-key": 1,
+      "library": 6,
+      "algorithm": 20,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 203,
+    "by_bom": {
+      "SBOM": 189,
+      "CBOM": 14
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 38,
+      "medium": 108,
+      "low": 47,
+      "info": 10
+    },
+    "by_status": {
+      "confirmed": 182,
+      "unverifiable": 8,
+      "needs-review": 13
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 6,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-MISSING": 1,
+      "SBOM-LICENSE-NOT-SPDX": 37,
+      "SBOM-MISSING-COMPONENT": 28,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 102,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-PHANTOM-COMPONENT": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 8
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.799,
+      "sbom_s": 0.006,
+      "cbom_s": 0.361,
+      "aibom_s": 0.012,
+      "total_s": 1.178
+    },
+    "id": "ramips-netgear_r6220@23.05.6",
+    "release": "23.05.6",
+    "target": "ramips/mt7621",
+    "kind": "router-squashfs",
+    "image_sha256": "11b16e49c4d7503a2c321dabbd05628dfdcee143749ad1829cd23e1f09da6030",
+    "sbom_sha256": "c8e6d0abb9dd8fc4c988f2beee18a77090a9b58fa1bdddfcca2b4f6fdbbe1376",
+    "wall_s": 1.18
+  },
+  {
+    "firmware": "openwrt-23.05.6-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-23.05.6-ath79-generic.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 146,
+    "elf_files": 159,
+    "sbom_stats": {
+      "declared_software": 136,
+      "installed_packages": 146,
+      "matched": 136,
+      "phantom": 0,
+      "missing": 10,
+      "elf_files": 159,
+      "files_integrity_checked": 38,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "certificate": 152,
+      "public-key": 1,
+      "library": 6,
+      "algorithm": 20,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 211,
+    "by_bom": {
+      "SBOM": 197,
+      "CBOM": 14
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 25,
+      "medium": 127,
+      "low": 48,
+      "info": 11
+    },
+    "by_status": {
+      "confirmed": 189,
+      "unverifiable": 9,
+      "needs-review": 13
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 6,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-MISSING": 1,
+      "SBOM-LICENSE-NOT-SPDX": 38,
+      "SBOM-MISSING-COMPONENT": 10,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 122,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 9,
+      "SBOM-VERSION-MISMATCH": 5
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.624,
+      "sbom_s": 0.007,
+      "cbom_s": 0.368,
+      "aibom_s": 0.011,
+      "total_s": 1.009
+    },
+    "id": "ath79-archer-c7-v5@23.05.6",
+    "release": "23.05.6",
+    "target": "ath79/generic",
+    "kind": "router-squashfs",
+    "image_sha256": "3e3c40a12aea448b112ad0a10e9a1fcbff5ada6e792a703ebf0f2f0737224635",
+    "sbom_sha256": "27602cad2b605e519851bdc198d8fd3acb8d17697425ae40148330b5e691c96d",
+    "wall_s": 1.01
+  },
+  {
+    "firmware": "openwrt-24.10.8-x86-64-rootfs.tar.gz",
+    "sbom": "openwrt-24.10.8-x86-64.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 129,
+    "elf_files": 143,
+    "sbom_stats": {
+      "declared_software": 129,
+      "installed_packages": 129,
+      "matched": 129,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 143,
+      "files_integrity_checked": 36,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 1,
+      "certificate": 121,
+      "library": 5,
+      "algorithm": 12,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 148,
+    "by_bom": {
+      "SBOM": 139,
+      "CBOM": 9
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 7,
+      "medium": 79,
+      "low": 48,
+      "info": 14
+    },
+    "by_status": {
+      "unverifiable": 12,
+      "confirmed": 127,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 41,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 75,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 12
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 8.434,
+      "sbom_s": 0.102,
+      "cbom_s": 9.066,
+      "aibom_s": 0.108,
+      "total_s": 17.71
+    },
+    "id": "x86-64@24.10.8",
+    "release": "24.10.8",
+    "target": "x86/64",
+    "kind": "rootfs-tar",
+    "image_sha256": "6c94190246a54088e3984fc0c4cbbb518972abb2b10a28e30a0c41554eea8b9d",
+    "sbom_sha256": "3bf878f8b741dacf385072fbb4ecf67b3e23ad646ec38c159e115dc54f2f8c5b",
+    "wall_s": 17.71
+  },
+  {
+    "firmware": "openwrt-24.10.8-armsr-armv8-rootfs.tar.gz",
+    "sbom": "openwrt-24.10.8-armsr-armv8.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 124,
+    "elf_files": 138,
+    "sbom_stats": {
+      "declared_software": 124,
+      "installed_packages": 124,
+      "matched": 124,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 138,
+      "files_integrity_checked": 36,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 1,
+      "certificate": 121,
+      "library": 5,
+      "algorithm": 12,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 144,
+    "by_bom": {
+      "SBOM": 135,
+      "CBOM": 9
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 7,
+      "medium": 78,
+      "low": 47,
+      "info": 12
+    },
+    "by_status": {
+      "unverifiable": 10,
+      "confirmed": 125,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 40,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 74,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 10
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 8.322,
+      "sbom_s": 0.1,
+      "cbom_s": 7.392,
+      "aibom_s": 0.092,
+      "total_s": 15.906
+    },
+    "id": "armsr-armv8@24.10.8",
+    "release": "24.10.8",
+    "target": "armsr/armv8",
+    "kind": "rootfs-tar",
+    "image_sha256": "eab7e31f508ff0af1d47afc779eb08f237bb0f1cec5014592afe4893a06318a3",
+    "sbom_sha256": "a0c55728382951e083a0470b7b8bcaf0aaef9bfa4e3d54c5566bde165a122ca6",
+    "wall_s": 15.91
+  },
+  {
+    "firmware": "openwrt-24.10.8-ramips-mt7621-netgear_r6220-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-24.10.8-ramips-mt7621.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 153,
+    "elf_files": 172,
+    "sbom_stats": {
+      "declared_software": 126,
+      "installed_packages": 153,
+      "matched": 125,
+      "phantom": 1,
+      "missing": 28,
+      "elf_files": 172,
+      "files_integrity_checked": 35,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "certificate": 121,
+      "public-key": 1,
+      "library": 6,
+      "algorithm": 21,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 175,
+    "by_bom": {
+      "SBOM": 165,
+      "CBOM": 10
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 37,
+      "medium": 84,
+      "low": 45,
+      "info": 9
+    },
+    "by_status": {
+      "confirmed": 159,
+      "unverifiable": 7,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 38,
+      "SBOM-MISSING-COMPONENT": 28,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 79,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-PHANTOM-COMPONENT": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 7
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.62,
+      "sbom_s": 0.005,
+      "cbom_s": 0.308,
+      "aibom_s": 0.014,
+      "total_s": 0.946
+    },
+    "id": "ramips-netgear_r6220@24.10.8",
+    "release": "24.10.8",
+    "target": "ramips/mt7621",
+    "kind": "router-squashfs",
+    "image_sha256": "5a78bf5dd01b8522bc57e5193d8d3e5665412c2551919ededc7564c570931760",
+    "sbom_sha256": "ceba62c31ba9b9f309cca4639e1345974d3de85fbdd1c0d4b61be4e7c0a0c6d0",
+    "wall_s": 0.95
+  },
+  {
+    "firmware": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-24.10.8-ath79-generic.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 150,
+    "elf_files": 161,
+    "sbom_stats": {
+      "declared_software": 140,
+      "installed_packages": 150,
+      "matched": 140,
+      "phantom": 0,
+      "missing": 10,
+      "elf_files": 161,
+      "files_integrity_checked": 35,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "certificate": 121,
+      "public-key": 1,
+      "library": 6,
+      "algorithm": 17,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 172,
+    "by_bom": {
+      "SBOM": 162,
+      "CBOM": 10
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 24,
+      "medium": 91,
+      "low": 47,
+      "info": 10
+    },
+    "by_status": {
+      "confirmed": 155,
+      "unverifiable": 8,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 40,
+      "SBOM-MISSING-COMPONENT": 10,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 87,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 8,
+      "SBOM-VERSION-MISMATCH": 5
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.567,
+      "sbom_s": 0.004,
+      "cbom_s": 0.304,
+      "aibom_s": 0.014,
+      "total_s": 0.888
+    },
+    "id": "ath79-archer-c7-v5@24.10.8",
+    "release": "24.10.8",
+    "target": "ath79/generic",
+    "kind": "router-squashfs",
+    "image_sha256": "feeab4e3142feb865450ab044a42e198af9510d263e4b0f6d1cdcc701d296003",
+    "sbom_sha256": "26439502a4aebd6be62a0913c1d3a679a1acc547cbd51b3d8b596dd8d562808d",
+    "wall_s": 0.89
+  },
+  {
+    "firmware": "openwrt-25.12.6-x86-64-rootfs.tar.gz",
+    "sbom": "openwrt-25.12.6-x86-64.bom.cdx.json",
+    "package_manager": "apk",
+    "installed_packages": 136,
+    "elf_files": 143,
+    "sbom_stats": {
+      "declared_software": 136,
+      "installed_packages": 136,
+      "matched": 136,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 143,
+      "files_integrity_checked": 753,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 2,
+      "certificate": 121,
+      "library": 5,
+      "algorithm": 14,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 156,
+    "by_bom": {
+      "SBOM": 148,
+      "CBOM": 8
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 4,
+      "medium": 86,
+      "low": 52,
+      "info": 14
+    },
+    "by_status": {
+      "unverifiable": 12,
+      "confirmed": 135,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 42,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 83,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 12
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 4.458,
+      "sbom_s": 4.187,
+      "cbom_s": 8.405,
+      "aibom_s": 0.103,
+      "total_s": 17.153
+    },
+    "id": "x86-64@25.12.6",
+    "release": "25.12.6",
+    "target": "x86/64",
+    "kind": "rootfs-tar",
+    "image_sha256": "55e52bb34de582a1ebe56bd50f94ff54ac7c77f5bca9cae807656d1930456da4",
+    "sbom_sha256": "0f8461f2a44780867c938764b0a49df84323d220874f11853864812d26a54951",
+    "wall_s": 17.15
+  },
+  {
+    "firmware": "openwrt-25.12.6-armsr-armv8-rootfs.tar.gz",
+    "sbom": "openwrt-25.12.6-armsr-armv8.bom.cdx.json",
+    "package_manager": "apk",
+    "installed_packages": 131,
+    "elf_files": 138,
+    "sbom_stats": {
+      "declared_software": 131,
+      "installed_packages": 131,
+      "matched": 131,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 138,
+      "files_integrity_checked": 743,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 2,
+      "certificate": 121,
+      "library": 5,
+      "algorithm": 14,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 152,
+    "by_bom": {
+      "SBOM": 144,
+      "CBOM": 8
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 4,
+      "medium": 85,
+      "low": 51,
+      "info": 12
+    },
+    "by_status": {
+      "unverifiable": 10,
+      "confirmed": 133,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 41,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 82,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 10
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 5.07,
+      "sbom_s": 3.46,
+      "cbom_s": 6.128,
+      "aibom_s": 0.072,
+      "total_s": 14.73
+    },
+    "id": "armsr-armv8@25.12.6",
+    "release": "25.12.6",
+    "target": "armsr/armv8",
+    "kind": "rootfs-tar",
+    "image_sha256": "8fcb00eb886d9add37e111a4ec43d47d57aa74742281c6a8f348a7a7ec37edb7",
+    "sbom_sha256": "ebe61c786a6594183219816eed04878fc28a25f097b4068095b45b673b38ecba",
+    "wall_s": 14.73
+  },
+  {
+    "firmware": "openwrt-25.12.6-ramips-mt7621-netgear_r6220-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-25.12.6-ramips-mt7621.bom.cdx.json",
+    "package_manager": "apk",
+    "installed_packages": 159,
+    "elf_files": 176,
+    "sbom_stats": {
+      "declared_software": 130,
+      "installed_packages": 159,
+      "matched": 129,
+      "phantom": 1,
+      "missing": 30,
+      "elf_files": 176,
+      "files_integrity_checked": 864,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 2,
+      "certificate": 121,
+      "library": 6,
+      "algorithm": 23,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 179,
+    "by_bom": {
+      "SBOM": 170,
+      "CBOM": 9
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 36,
+      "medium": 88,
+      "low": 47,
+      "info": 8
+    },
+    "by_status": {
+      "confirmed": 164,
+      "unverifiable": 6,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 37,
+      "SBOM-MISSING-COMPONENT": 30,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 84,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-PHANTOM-COMPONENT": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 6
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.449,
+      "sbom_s": 0.032,
+      "cbom_s": 0.275,
+      "aibom_s": 0.013,
+      "total_s": 0.769
+    },
+    "id": "ramips-netgear_r6220@25.12.6",
+    "release": "25.12.6",
+    "target": "ramips/mt7621",
+    "kind": "router-squashfs",
+    "image_sha256": "1329272d8248e139e08c577abcd94a1130b4be605f01454f257ee1cba5434b61",
+    "sbom_sha256": "c94ab5639ba5ed3c361308436701af9107b0c01f5d01a6baea4d9980d0b2c02e",
+    "wall_s": 0.77
+  },
+  {
+    "firmware": "openwrt-25.12.6-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin",
+    "sbom": "openwrt-25.12.6-ath79-generic.bom.cdx.json",
+    "package_manager": "apk",
+    "installed_packages": 157,
+    "elf_files": 160,
+    "sbom_stats": {
+      "declared_software": 145,
+      "installed_packages": 157,
+      "matched": 145,
+      "phantom": 0,
+      "missing": 12,
+      "elf_files": 160,
+      "files_integrity_checked": 840,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 2,
+      "certificate": 121,
+      "library": 6,
+      "algorithm": 19,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 177,
+    "by_bom": {
+      "SBOM": 168,
+      "CBOM": 9
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 23,
+      "medium": 96,
+      "low": 49,
+      "info": 9
+    },
+    "by_status": {
+      "confirmed": 161,
+      "unverifiable": 7,
+      "needs-review": 9
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 2,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 3,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-NOT-SPDX": 39,
+      "SBOM-MISSING-COMPONENT": 12,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 93,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 3,
+      "SBOM-UNVERIFIABLE-COMPONENT": 7,
+      "SBOM-VERSION-MISMATCH": 5
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 0.427,
+      "sbom_s": 0.029,
+      "cbom_s": 0.287,
+      "aibom_s": 0.012,
+      "total_s": 0.756
+    },
+    "id": "ath79-archer-c7-v5@25.12.6",
+    "release": "25.12.6",
+    "target": "ath79/generic",
+    "kind": "router-squashfs",
+    "image_sha256": "0ec9643bb9f43d65c689761d916a9e0c13bad5968656d74e516df010deb0be9d",
+    "sbom_sha256": "c570b61019518703c439d2044f6e7567b76ca49e0ca93f9a1f6accc50e122a8f",
+    "wall_s": 0.76
+  }
+]

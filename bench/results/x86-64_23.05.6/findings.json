@@ -1,0 +1,2570 @@
+{
+  "tool": {
+    "name": "tribom",
+    "version": "0.1.0",
+    "uri": "https://github.com/AdminNull0/tribom"
+  },
+  "generated": "2026-12-11T03:18:07+00:00",
+  "summary": {
+    "firmware": "openwrt-23.05.6-x86-64-rootfs.tar.gz",
+    "sbom": "openwrt-23.05.6-x86-64.bom.cdx.json",
+    "package_manager": "opkg",
+    "installed_packages": 127,
+    "elf_files": 146,
+    "sbom_stats": {
+      "declared_software": 127,
+      "installed_packages": 127,
+      "matched": 127,
+      "phantom": 0,
+      "missing": 0,
+      "elf_files": 146,
+      "files_integrity_checked": 39,
+      "files_integrity_failed": 3
+    },
+    "crypto_assets": {
+      "public-key": 1,
+      "certificate": 152,
+      "library": 5,
+      "algorithm": 16,
+      "config": 2
+    },
+    "ai_models": 0,
+    "ai_runtimes": [],
+    "findings_total": 180,
+    "by_bom": {
+      "SBOM": 167,
+      "CBOM": 13
+    },
+    "by_severity": {
+      "critical": 0,
+      "high": 8,
+      "medium": 108,
+      "low": 49,
+      "info": 15
+    },
+    "by_status": {
+      "unverifiable": 13,
+      "confirmed": 154,
+      "needs-review": 13
+    },
+    "by_rule": {
+      "CBOM-ABSENT": 1,
+      "CBOM-CERT-EXPIRED": 1,
+      "CBOM-CERT-EXPIRES-SOON": 1,
+      "CBOM-DEPRECATED-PRIMITIVE": 6,
+      "CBOM-QUANTUM-VULNERABLE": 1,
+      "CBOM-UNDECLARED-CRYPTO-LIBRARY": 2,
+      "CBOM-WEAK-SIGNATURE-HASH": 1,
+      "SBOM-FILE-INTEGRITY": 3,
+      "SBOM-LICENSE-EVIDENCE-CONFLICT": 1,
+      "SBOM-LICENSE-MISSING": 1,
+      "SBOM-LICENSE-NOT-SPDX": 39,
+      "SBOM-NO-HASH": 1,
+      "SBOM-NO-IDENTIFIER": 103,
+      "SBOM-NTIA-AUTHOR": 1,
+      "SBOM-NTIA-DEPENDENCIES": 1,
+      "SBOM-NTIA-PRIMARY": 1,
+      "SBOM-NTIA-SUPPLIER": 1,
+      "SBOM-UNDECLARED-EMBEDDED": 2,
+      "SBOM-UNVERIFIABLE-COMPONENT": 13
+    },
+    "timings": {
+      "open_s": 0.0,
+      "evidence_s": 7.339,
+      "sbom_s": 0.116,
+      "cbom_s": 5.548,
+      "aibom_s": 0.095,
+      "total_s": 13.097
+    }
+  },
+  "findings": [
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "grub2",
+      "message": "'grub2' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "2.06",
+      "observed": "2.06-5",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "grub2-efi",
+      "message": "'grub2-efi' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "2.06",
+      "observed": "2.06-5",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "kernel",
+      "message": "'kernel' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "5.15.189",
+      "observed": "5.15.189-1-2754d960da6d6f582d53be94c2d49b0e",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "kmod-input-core",
+      "message": "'kmod-input-core' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "5.15.189",
+      "observed": "5.15.189-1",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "kmod-nf-conntrack6",
+      "message": "'kmod-nf-conntrack6' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "5.15.189",
+      "observed": "5.15.189-1",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "kmod-nf-log6",
+      "message": "'kmod-nf-log6' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "5.15.189",
+      "observed": "5.15.189-1",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "kmod-nls-base",
+      "message": "'kmod-nls-base' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "5.15.189",
+      "observed": "5.15.189-1",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "libpthread",
+      "message": "'libpthread' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "1.2.4",
+      "observed": "1.2.4-4",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "librt",
+      "message": "'librt' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "1.2.4",
+      "observed": "1.2.4-4",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "luci",
+      "message": "'luci' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "git-25.222.75657-7ce34fe",
+      "observed": "git-25.222.75657-7ce34fe",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "luci-light",
+      "message": "'luci-light' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "git-25.222.75657-7ce34fe",
+      "observed": "git-25.222.75657-7ce34fe",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "luci-mod-admin-full",
+      "message": "'luci-mod-admin-full' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "git-25.222.75657-7ce34fe",
+      "observed": "git-25.222.75657-7ce34fe",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-UNVERIFIABLE-COMPONENT",
+      "bom": "SBOM",
+      "severity": "info",
+      "status": "unverifiable",
+      "component": "luci-ssl",
+      "message": "'luci-ssl' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs",
+      "declared": "git-25.222.75657-7ce34fe",
+      "observed": "git-25.222.75657-7ce34fe",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "base-files",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "base-files",
+      "message": "'base-files' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "busybox",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ca-bundle",
+      "message": "'ca-bundle' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "cgi-io",
+      "message": "'cgi-io' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "dnsmasq",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "e2fsprogs",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "firewall4",
+      "message": "'firewall4' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "fstools",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "fstools",
+      "message": "'fstools' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "fwtool",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "fwtool",
+      "message": "'fwtool' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "getrandom",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "getrandom",
+      "message": "'getrandom' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "jshn",
+      "message": "'jshn' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "jsonfilter",
+      "message": "'jsonfilter' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "kernel",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "kmod-button-hotplug",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-button-hotplug",
+      "message": "'kmod-button-hotplug' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-crypto-acompress",
+      "message": "'kmod-crypto-acompress' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-crypto-crc32c",
+      "message": "'kmod-crypto-crc32c' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-crypto-hash",
+      "message": "'kmod-crypto-hash' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-fs-vfat",
+      "message": "'kmod-fs-vfat' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-input-core",
+      "message": "'kmod-input-core' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-lib-crc-ccitt",
+      "message": "'kmod-lib-crc-ccitt' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-lib-crc32c",
+      "message": "'kmod-lib-crc32c' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-lib-lzo",
+      "message": "'kmod-lib-lzo' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-conntrack",
+      "message": "'kmod-nf-conntrack' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-conntrack6",
+      "message": "'kmod-nf-conntrack6' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-flow",
+      "message": "'kmod-nf-flow' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-log",
+      "message": "'kmod-nf-log' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-log6",
+      "message": "'kmod-nf-log6' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-nat",
+      "message": "'kmod-nf-nat' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-reject",
+      "message": "'kmod-nf-reject' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nf-reject6",
+      "message": "'kmod-nf-reject6' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nfnetlink",
+      "message": "'kmod-nfnetlink' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nft-core",
+      "message": "'kmod-nft-core' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nft-fib",
+      "message": "'kmod-nft-fib' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nft-nat",
+      "message": "'kmod-nft-nat' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nft-offload",
+      "message": "'kmod-nft-offload' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nls-base",
+      "message": "'kmod-nls-base' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nls-cp437",
+      "message": "'kmod-nls-cp437' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nls-iso8859-1",
+      "message": "'kmod-nls-iso8859-1' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-nls-utf8",
+      "message": "'kmod-nls-utf8' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-ppp",
+      "message": "'kmod-ppp' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-pppoe",
+      "message": "'kmod-pppoe' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-pppox",
+      "message": "'kmod-pppox' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "kmod-slhc",
+      "message": "'kmod-slhc' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libblobmsg-json",
+      "message": "'libblobmsg-json' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libc",
+      "message": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)",
+      "declared": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libc",
+      "message": "'libc' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libcomerr",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libext2fs",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libgcc",
+      "message": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)",
+      "declared": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libgcc",
+      "message": "'libgcc' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libiwinfo-data",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libiwinfo-data",
+      "message": "'libiwinfo-data' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libiwinfo",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libiwinfo",
+      "message": "'libiwinfo' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libjson-script",
+      "message": "'libjson-script' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "liblucihttp-ucode",
+      "message": "'liblucihttp-ucode' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "liblucihttp",
+      "message": "'liblucihttp' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libmnl",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1+ (deprecated; use LGPL-2.1-or-later)",
+      "declared": [
+        "LGPL-2.1+"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libnl-tiny",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libnl-tiny",
+      "message": "'libnl-tiny' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libpthread",
+      "message": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)",
+      "declared": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libpthread",
+      "message": "'libpthread' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "librt",
+      "message": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)",
+      "declared": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "librt",
+      "message": "'librt' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libss",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libubox",
+      "message": "'libubox' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libubus",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libubus",
+      "message": "'libubus' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "libuci",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libuci",
+      "message": "'libuci' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libuclient",
+      "message": "'libuclient' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libucode",
+      "message": "'libucode' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "libustream-mbedtls",
+      "message": "'libustream-mbedtls' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "logd",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "logd",
+      "message": "'logd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci",
+      "message": "'luci' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-app-firewall",
+      "message": "'luci-app-firewall' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-MISSING",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "luci-app-opkg",
+      "message": "'luci-app-opkg' declares no license",
+      "declared": null,
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-app-opkg",
+      "message": "'luci-app-opkg' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-base",
+      "message": "'luci-base' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-light",
+      "message": "'luci-light' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-mod-admin-full",
+      "message": "'luci-mod-admin-full' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-mod-network",
+      "message": "'luci-mod-network' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-mod-status",
+      "message": "'luci-mod-status' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-mod-system",
+      "message": "'luci-mod-system' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-proto-ipv6",
+      "message": "'luci-proto-ipv6' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-proto-ppp",
+      "message": "'luci-proto-ppp' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-ssl",
+      "message": "'luci-ssl' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "luci-theme-bootstrap",
+      "message": "'luci-theme-bootstrap' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "mtd",
+      "message": "Non-SPDX license identifier(s): GPL-2.0+ (deprecated; use GPL-2.0-or-later)",
+      "declared": [
+        "GPL-2.0+"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "mtd",
+      "message": "'mtd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "netifd",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "netifd",
+      "message": "'netifd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "nftables-json",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "nftables-json",
+      "message": "'nftables-json' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "odhcp6c",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "odhcp6c",
+      "message": "'odhcp6c' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "odhcpd-ipv6only",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "odhcpd-ipv6only",
+      "message": "'odhcpd-ipv6only' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "openwrt-keyring",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "openwrt-keyring",
+      "message": "'openwrt-keyring' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "opkg",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "opkg",
+      "message": "'opkg' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "procd",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "procd",
+      "message": "'procd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "procd-seccomp",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "procd-seccomp",
+      "message": "'procd-seccomp' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "procd-ujail",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "procd-ujail",
+      "message": "'procd-ujail' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "px5g-mbedtls",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "px5g-mbedtls",
+      "message": "'px5g-mbedtls' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd",
+      "message": "'rpcd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd-mod-file",
+      "message": "'rpcd-mod-file' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd-mod-iwinfo",
+      "message": "'rpcd-mod-iwinfo' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd-mod-luci",
+      "message": "'rpcd-mod-luci' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd-mod-rrdns",
+      "message": "'rpcd-mod-rrdns' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "rpcd-mod-ucode",
+      "message": "'rpcd-mod-ucode' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "ubox",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ubox",
+      "message": "'ubox' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "ubus",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ubus",
+      "message": "'ubus' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "ubusd",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ubusd",
+      "message": "'ubusd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "uci",
+      "message": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)",
+      "declared": [
+        "LGPL-2.1"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "uci",
+      "message": "'uci' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "uclient-fetch",
+      "message": "'uclient-fetch' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode",
+      "message": "'ucode' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode-mod-fs",
+      "message": "'ucode-mod-fs' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode-mod-html",
+      "message": "'ucode-mod-html' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode-mod-math",
+      "message": "'ucode-mod-math' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode-mod-ubus",
+      "message": "'ucode-mod-ubus' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "ucode-mod-uci",
+      "message": "'ucode-mod-uci' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "uhttpd",
+      "message": "'uhttpd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "uhttpd-mod-ubus",
+      "message": "'uhttpd-mod-ubus' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "urandom-seed",
+      "message": "'urandom-seed' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-NOT-SPDX",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "urngd",
+      "message": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)",
+      "declared": [
+        "GPL-2.0",
+        "BSD-3-Clause"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "urngd",
+      "message": "'urngd' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-IDENTIFIER",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "usign",
+      "message": "'usign' has neither purl nor CPE, so vulnerability databases cannot be matched",
+      "declared": {
+        "purl": "",
+        "cpe": ""
+      },
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NO-HASH",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "127 components",
+      "message": "127/127 components declare no hash; integrity cannot be checked by consumers",
+      "declared": [
+        "base-files",
+        "busybox",
+        "ca-bundle",
+        "cgi-io",
+        "dnsmasq",
+        "dropbear",
+        "e2fsprogs",
+        "firewall4",
+        "fstools",
+        "fwtool",
+        "getrandom",
+        "grub2",
+        "grub2-bios-setup",
+        "grub2-efi",
+        "jansson",
+        "jshn",
+        "jsonfilter",
+        "kernel",
+        "kmod-button-hotplug",
+        "kmod-crypto-acompress"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NTIA-SUPPLIER",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "127 components",
+      "message": "127/127 components have no supplier name",
+      "declared": [
+        "base-files",
+        "busybox",
+        "ca-bundle",
+        "cgi-io",
+        "dnsmasq",
+        "dropbear",
+        "e2fsprogs",
+        "firewall4",
+        "fstools",
+        "fwtool",
+        "getrandom",
+        "grub2",
+        "grub2-bios-setup",
+        "grub2-efi",
+        "jansson",
+        "jshn",
+        "jsonfilter",
+        "kernel",
+        "kmod-button-hotplug",
+        "kmod-crypto-acompress"
+      ],
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NTIA-DEPENDENCIES",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "bom",
+      "message": "The SBOM has no dependency relationships; the image's package DB records 413 dependency edges",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "opkg database D: fields"
+      ]
+    },
+    {
+      "rule": "SBOM-NTIA-AUTHOR",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "bom",
+      "message": "SBOM metadata names no author or generating tool",
+      "declared": null,
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-NTIA-PRIMARY",
+      "bom": "SBOM",
+      "severity": "low",
+      "status": "confirmed",
+      "component": "bom",
+      "message": "SBOM metadata.component is empty: the BOM does not say which device image it describes",
+      "declared": null,
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-LICENSE-EVIDENCE-CONFLICT",
+      "bom": "SBOM",
+      "severity": "medium",
+      "status": "needs-review",
+      "component": "libc",
+      "message": "/lib/libc.so is identified as musl (upstream license MIT) but the SBOM declares GPL-3.0-with-GCC-exception",
+      "declared": [
+        "GPL-3.0-with-GCC-exception"
+      ],
+      "observed": "MIT",
+      "evidence": [
+        "/lib/libc.so: 'musl libc ('"
+      ]
+    },
+    {
+      "rule": "SBOM-UNDECLARED-EMBEDDED",
+      "bom": "SBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "libtomcrypt",
+      "message": "/usr/sbin/dropbear (package dropbear) is expected to bundle libtomcrypt (version not embedded) which the SBOM does not declare",
+      "declared": null,
+      "observed": "",
+      "evidence": [
+        "/usr/sbin/dropbear: 'embed-rule:dropbear'",
+        "DT_NEEDED: libgcc_s.so.1, libc.so"
+      ]
+    },
+    {
+      "rule": "SBOM-UNDECLARED-EMBEDDED",
+      "bom": "SBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "libtommath",
+      "message": "/usr/sbin/dropbear (package dropbear) is expected to bundle libtommath (version not embedded) which the SBOM does not declare",
+      "declared": null,
+      "observed": "",
+      "evidence": [
+        "/usr/sbin/dropbear: 'embed-rule:dropbear'",
+        "DT_NEEDED: libgcc_s.so.1, libc.so"
+      ]
+    },
+    {
+      "rule": "SBOM-FILE-INTEGRITY",
+      "bom": "SBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "/etc/shadow",
+      "message": "/etc/shadow (package 'base-files') does not match the sha256 digest recorded by opkg",
+      "declared": "sha256:9000a74fcbf027301e784909e74e2cfff1b879707432090fadedc8527858873e",
+      "observed": "sha256:53ebc3912b36fb6c0b64b9cbf6c0d83bc5d16c688a89d0e767fbb9acad43ade5",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-FILE-INTEGRITY",
+      "bom": "SBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "/etc/group",
+      "message": "/etc/group (package 'base-files') does not match the sha256 digest recorded by opkg",
+      "declared": "sha256:45e8cab268d4a2254d48ccb1f889630047e81758de54a614cad5449fdbebe19c",
+      "observed": "sha256:3579c52e49da447d0e77dfe33c23525d74337165f564ec639502b91966223c56",
+      "evidence": []
+    },
+    {
+      "rule": "SBOM-FILE-INTEGRITY",
+      "bom": "SBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "/etc/passwd",
+      "message": "/etc/passwd (package 'base-files') does not match the sha256 digest recorded by opkg",
+      "declared": "sha256:6a451aa33393f47ade89b8bce4d9711818c2630394c3967265ffed276bb25a55",
+      "observed": "sha256:341cd968137702a34a30768909e35489e48249ebd7ec0dd0841dd4323bf37ecc",
+      "evidence": []
+    },
+    {
+      "rule": "CBOM-ABSENT",
+      "bom": "CBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "bom",
+      "message": "No CBOM was supplied although the image contains 16 algorithm(s), 152 certificate(s), 2 config(s), 5 library(s), 1 public-key(s)",
+      "declared": null,
+      "observed": {
+        "public-key": 1,
+        "certificate": 152,
+        "library": 5,
+        "algorithm": 16,
+        "config": 2
+      },
+      "evidence": []
+    },
+    {
+      "rule": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+      "bom": "CBOM",
+      "severity": "high",
+      "status": "confirmed",
+      "component": "libtomcrypt",
+      "message": "libtomcrypt  (static) in /usr/sbin/dropbear is not declared in the SBOM",
+      "declared": null,
+      "observed": {
+        "version": "",
+        "linkage": "static",
+        "evidence": "embed-rule:dropbear"
+      },
+      "evidence": [
+        "/usr/sbin/dropbear"
+      ]
+    },
+    {
+      "rule": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+      "bom": "CBOM",
+      "severity": "high",
+      "status": "confirmed",
+      "component": "libtommath",
+      "message": "libtommath  (static) in /usr/sbin/dropbear is not declared in the SBOM",
+      "declared": null,
+      "observed": {
+        "version": "",
+        "linkage": "static",
+        "evidence": "embed-rule:dropbear"
+      },
+      "evidence": [
+        "/usr/sbin/dropbear"
+      ]
+    },
+    {
+      "rule": "CBOM-CERT-EXPIRED",
+      "bom": "CBOM",
+      "severity": "medium",
+      "status": "confirmed",
+      "component": "2 trust anchors",
+      "message": "2 root CA certificates in the trust store are already expired",
+      "declared": null,
+      "observed": [
+        "CN=Baltimore CyberTrust Root,OU=CyberTrust,O=Baltimore,C=IE",
+        "CN=Entrust Root Certification Authority,OU=(c) 2006 Entrust\\, Inc.,OU=www.entrust.net/CPS is incorporated by reference,O=Entrust\\, Inc.,C=US"
+      ],
+      "evidence": []
+    },
+    {
+      "rule": "CBOM-CERT-EXPIRES-SOON",
+      "bom": "CBOM",
+      "severity": "low",
+      "status": "needs-review",
+      "component": "31 trust anchors",
+      "message": "31 root CAs expire within a 5-year device support window; devices without trust-store updates will lose TLS validation",
+      "declared": null,
+      "observed": [
+        "C=ES,O=ACCV,OU=PKIACCV,CN=ACCVRAIZ1 (until 2030-12-31)",
+        "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES (until 2030-01-01)",
+        "CN=Actalis Authentication Root CA,O=Actalis S.p.A./03358520967,L=Milan,C=IT (until 2030-09-22)",
+        "CN=AffirmTrust Commercial,O=AffirmTrust,C=US (until 2030-12-31)",
+        "CN=AffirmTrust Networking,O=AffirmTrust,C=US (until 2030-12-31)",
+        "C=DE,O=Atos,CN=Atos TrustedRoot 2011 (until 2030-12-31)",
+        "CN=CFCA EV ROOT,O=China Financial Certification Authority,C=CN (until 2029-12-31)",
+        "CN=COMODO Certification Authority,O=COMODO CA Limited,L=Salford,ST=Greater Manchester,C=GB (until 2029-12-31)",
+        "CN=Certigna,O=Dhimyotis,C=FR (until 2027-06-29)",
+        "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL (until 2029-12-31)",
+        "CN=AAA Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB (until 2028-12-31)",
+        "CN=D-TRUST Root Class 3 CA 2 2009,O=D-Trust GmbH,C=DE (until 2029-11-05)",
+        "CN=D-TRUST Root Class 3 CA 2 EV 2009,O=D-Trust GmbH,C=DE (until 2029-11-05)",
+        "CN=DigiCert Assured ID Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US (until 2031-11-10)",
+        "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US (until 2031-11-10)",
+        "CN=DigiCert High Assurance EV Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US (until 2031-11-10)",
+        "CN=Entrust.net Certification Authority (2048),OU=(c) 1999 Entrust.net Limited,OU=www.entrust.net/CPS_2048 incorp. by ref. (limits liab.),O=Entrust.net (until 2029-07-24)",
+        "CN=Entrust Root Certification Authority - G2,OU=(c) 2009 Entrust\\, Inc. - for authorized use only,OU=See www.entrust.net/legal-terms,O=Entrust\\, Inc.,C=US (until 2030-12-07)",
+        "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE (until 2028-01-28)",
+        "CN=GlobalSign,O=GlobalSign,OU=GlobalSign Root CA - R3 (until 2029-03-18)",
+        "1.2.840.113549.1.9.1=info@e-szigno.hu,CN=Microsec e-Szigno Root CA 2009,O=Microsec Ltd.,L=Budapest,C=HU (until 2029-12-30)",
+        "CN=NetLock Arany (Class Gold) F\u0151tan\u00fas\u00edtv\u00e1ny,OU=Tan\u00fas\u00edtv\u00e1nykiad\u00f3k (Certification Services),O=NetLock Kft.,L=Budapest,C=HU (until 2028-12-06)",
+        "CN=QuoVadis Root CA 2,O=QuoVadis Limited,C=BM (until 2031-11-24)",
+        "CN=QuoVadis Root CA 3,O=QuoVadis Limited,C=BM (until 2031-11-24)",
+        "CN=SecureSign RootCA11,O=Japan Certification Services\\, Inc.,C=JP (until 2029-04-08)"
+      ],
+      "evidence": []
+    },
+    {
+      "rule": "CBOM-WEAK-SIGNATURE-HASH",
+      "bom": "CBOM",
+      "severity": "info",
+      "status": "confirmed",
+      "component": "27 trust anchors",
+      "message": "27 root CAs carry SHA-1 self-signatures (informational: self-signatures of trust anchors are not verified during path validation)",
+      "declared": null,
+      "observed": null,
+      "evidence": []
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "high",
+      "status": "needs-review",
+      "component": "RC4",
+      "message": "RC4 is compiled into /usr/lib/libmbedtls.so.2.28.10: RC4 cipher suites prohibited (RFC 7465). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/lib/libmbedtls.so.2.28.10"
+      ]
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "medium",
+      "status": "needs-review",
+      "component": "3DES",
+      "message": "3DES is compiled into /usr/lib/libmbedtls.so.2.28.10: 3DES cipher suites (Sweet32). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/lib/libmbedtls.so.2.28.10"
+      ]
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "low",
+      "status": "needs-review",
+      "component": "TLS-CBC-SHA1",
+      "message": "TLS-CBC-SHA1 is compiled into /usr/lib/libmbedtls.so.2.28.10: CBC-SHA1 cipher suites (no AEAD). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/lib/libmbedtls.so.2.28.10"
+      ]
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "low",
+      "status": "needs-review",
+      "component": "ssh-rsa",
+      "message": "ssh-rsa is compiled into /usr/sbin/dropbear: ssh-rsa signatures use SHA-1 (RFC 8332 recommends rsa-sha2-*). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/sbin/dropbear"
+      ]
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "low",
+      "status": "needs-review",
+      "component": "diffie-hellman-group14-sha1",
+      "message": "diffie-hellman-group14-sha1 is compiled into /usr/sbin/dropbear: SHA-1 key exchange hash (RFC 9142: SHOULD NOT). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/sbin/dropbear"
+      ]
+    },
+    {
+      "rule": "CBOM-DEPRECATED-PRIMITIVE",
+      "bom": "CBOM",
+      "severity": "low",
+      "status": "needs-review",
+      "component": "hmac-sha1",
+      "message": "hmac-sha1 is compiled into /usr/sbin/dropbear: SHA-1 based MAC (acceptable for HMAC but deprecated for new designs). Whether it is negotiated depends on runtime configuration",
+      "declared": null,
+      "observed": null,
+      "evidence": [
+        "/usr/sbin/dropbear"
+      ]
+    },
+    {
+      "rule": "CBOM-QUANTUM-VULNERABLE",
+      "bom": "CBOM",
+      "severity": "info",
+      "status": "confirmed",
+      "component": "inventory",
+      "message": "Quantum-vulnerable asymmetric assets: ECDSA=43, Ed25519=1, RSA=109. No post-quantum key exchange found",
+      "declared": null,
+      "observed": {
+        "asymmetric": {
+          "RSA": 109,
+          "ECDSA": 43,
+          "Ed25519": 1
+        },
+        "pq_kex": []
+      },
+      "evidence": []
+    }
+  ]
+}

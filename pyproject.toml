@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tribom"
+version = "0.1.0"
+description = "Unified SBOM / CBOM / AI-BOM verification against IoT firmware evidence"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Null Admin", email = "admin.null0@proton.me" }]
+dependencies = [
+  "cryptography>=42",
+  "pyelftools>=0.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tribom = "tribom.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tribom = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,5030 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "tribom",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/AdminNull0/tribom",
+          "rules": [
+            {
+              "id": "CBOM-ABSENT",
+              "name": "CbomAbsent",
+              "shortDescription": {
+                "text": "No CBOM declared although the image contains cryptographic assets"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-CERT-EXPIRED",
+              "name": "CbomCertExpired",
+              "shortDescription": {
+                "text": "Certificate expired at analysis time"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-CERT-EXPIRES-SOON",
+              "name": "CbomCertExpiresSoon",
+              "shortDescription": {
+                "text": "Certificate expires within the device support window"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-DEPRECATED-PRIMITIVE",
+              "name": "CbomDeprecatedPrimitive",
+              "shortDescription": {
+                "text": "Deprecated cryptographic primitive compiled in / enabled"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-QUANTUM-VULNERABLE",
+              "name": "CbomQuantumVulnerable",
+              "shortDescription": {
+                "text": "Asymmetric primitive is not post-quantum safe (inventory for PQC migration)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+              "name": "CbomUndeclaredCryptoLibrary",
+              "shortDescription": {
+                "text": "Cryptographic library present but not declared"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "CBOM-WEAK-SIGNATURE-HASH",
+              "name": "CbomWeakSignatureHash",
+              "shortDescription": {
+                "text": "Certificate signed with SHA-1 or MD5"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "CBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "cbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-FILE-INTEGRITY",
+              "name": "SbomFileIntegrity",
+              "shortDescription": {
+                "text": "File content differs from the digest recorded by the package manager"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-LICENSE-EVIDENCE-CONFLICT",
+              "name": "SbomLicenseEvidenceConflict",
+              "shortDescription": {
+                "text": "Declared license conflicts with the identified upstream project"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-LICENSE-NOT-SPDX",
+              "name": "SbomLicenseNotSpdx",
+              "shortDescription": {
+                "text": "License is not a valid, current SPDX identifier"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-MISSING-COMPONENT",
+              "name": "SbomMissingComponent",
+              "shortDescription": {
+                "text": "Installed component not declared in the SBOM"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NO-HASH",
+              "name": "SbomNoHash",
+              "shortDescription": {
+                "text": "Component declares no cryptographic hash"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NO-IDENTIFIER",
+              "name": "SbomNoIdentifier",
+              "shortDescription": {
+                "text": "Component has neither purl nor CPE: vulnerability matching impossible"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NTIA-AUTHOR",
+              "name": "SbomNtiaAuthor",
+              "shortDescription": {
+                "text": "NTIA minimum element missing: author of SBOM data"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NTIA-DEPENDENCIES",
+              "name": "SbomNtiaDependencies",
+              "shortDescription": {
+                "text": "NTIA minimum element missing: dependency relationships"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NTIA-PRIMARY",
+              "name": "SbomNtiaPrimary",
+              "shortDescription": {
+                "text": "SBOM does not identify the primary component (the device image)"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-NTIA-SUPPLIER",
+              "name": "SbomNtiaSupplier",
+              "shortDescription": {
+                "text": "NTIA minimum element missing: supplier name"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-UNDECLARED-EMBEDDED",
+              "name": "SbomUndeclaredEmbedded",
+              "shortDescription": {
+                "text": "Statically embedded third-party component is not declared"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-UNVERIFIABLE-COMPONENT",
+              "name": "SbomUnverifiableComponent",
+              "shortDescription": {
+                "text": "Declared component lives outside the analysed filesystem"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            },
+            {
+              "id": "SBOM-VERSION-MISMATCH",
+              "name": "SbomVersionMismatch",
+              "shortDescription": {
+                "text": "Declared version differs from the installed version"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "bom": "SBOM",
+                "tags": [
+                  "iot",
+                  "supply-chain",
+                  "sbom"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-usb-core' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-usb-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-usb-core",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-phy-ath79-usb' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-phy-ath79-usb"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-phy-ath79-usb",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-usb-ehci' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-usb-ehci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-usb-ehci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-usb2' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-usb2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-usb2",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-hwmon-core' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-hwmon-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-hwmon-core",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'ath10k-firmware-qca988x-ct' 2020.11.08-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "ath10k-firmware-qca988x-ct"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ath10k-firmware-qca988x-ct",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'ath10k-board-qca988x' 20241110-r2 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "ath10k-board-qca988x"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ath10k-board-qca988x",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-ath10k-ct' 6.6.144.2024.07.30~ac71b14d-r2 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-ath10k-ct"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath10k-ct",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-usb-ledtrig-usbport' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-usb-ledtrig-usbport"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-usb-ledtrig-usbport",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-MISSING-COMPONENT",
+          "level": "error",
+          "message": {
+            "text": "'kmod-nls-base' 6.6.144-r1 is installed but absent from the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-nls-base"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-nls-base",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-VERSION-MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "SBOM declares 6.6.144 but kmod-ath 6.6.144.6.12.96-r1 is installed (the installed version embeds a second upstream version, e.g. a backported driver stack, that the SBOM hides)"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-ath"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-VERSION-MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "SBOM declares 6.6.144 but kmod-ath9k 6.6.144.6.12.96-r1 is installed (the installed version embeds a second upstream version, e.g. a backported driver stack, that the SBOM hides)"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-ath9k"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath9k",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-VERSION-MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "SBOM declares 6.6.144 but kmod-ath9k-common 6.6.144.6.12.96-r1 is installed (the installed version embeds a second upstream version, e.g. a backported driver stack, that the SBOM hides)"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-ath9k-common"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath9k-common",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-VERSION-MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "SBOM declares 6.6.144 but kmod-cfg80211 6.6.144.6.12.96-r1 is installed (the installed version embeds a second upstream version, e.g. a backported driver stack, that the SBOM hides)"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-cfg80211"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-cfg80211",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-VERSION-MISMATCH",
+          "level": "error",
+          "message": {
+            "text": "SBOM declares 6.6.144 but kmod-mac80211 6.6.144.6.12.96-r1 is installed (the installed version embeds a second upstream version, e.g. a backported driver stack, that the SBOM hides)"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "kmod-mac80211"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-mac80211",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'kmod-nf-conntrack6' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "kmod-nf-conntrack6"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-nf-conntrack6",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'kmod-nf-log6' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "kmod-nf-log6"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-nf-log6",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'kmod-random-core' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "kmod-random-core"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-random-core",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'libpthread' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "libpthread"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libpthread",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'luci' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "luci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'luci-light' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "luci-light"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-light",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'luci-mod-admin-full' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "luci-mod-admin-full"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-mod-admin-full",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNVERIFIABLE-COMPONENT",
+          "level": "note",
+          "message": {
+            "text": "'luci-ssl' installs no files into this filesystem (metapackage, or stored in another partition such as the bootloader); its content cannot be verified from the rootfs"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "unverifiable",
+            "component": "luci-ssl"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-ssl",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "base-files"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "base-files",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'base-files' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "base-files"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "base-files",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "busybox"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "busybox",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ca-bundle' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ca-bundle"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ca-bundle",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'cgi-io' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "cgi-io"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cgi-io",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "dnsmasq"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "dnsmasq",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'firewall4' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "firewall4"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "firewall4",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "fstools"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fstools",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'fstools' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "fstools"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fstools",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "fwtool"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fwtool",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'fwtool' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "fwtool"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fwtool",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "getrandom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "getrandom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'getrandom' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "getrandom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "getrandom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "iw"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "iw",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "iwinfo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "iwinfo",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'iwinfo' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "iwinfo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "iwinfo",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'jshn' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "jshn"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jshn",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'jsonfilter' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "jsonfilter"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "jsonfilter",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "kernel"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kernel",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-ath' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-ath"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-ath9k' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-ath9k"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath9k",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-ath9k-common' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-ath9k-common"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-ath9k-common",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-cfg80211' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-cfg80211"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-cfg80211",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "kmod-gpio-button-hotplug"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-gpio-button-hotplug",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-gpio-button-hotplug' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-gpio-button-hotplug"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-gpio-button-hotplug",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'kmod-mac80211' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "kmod-mac80211"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kmod-mac80211",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libblobmsg-json' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libblobmsg-json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libblobmsg-json",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libc",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libc' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libc",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libgcc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libgcc",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libgcc' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libgcc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libgcc",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libiwinfo-data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libiwinfo-data",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libiwinfo-data' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libiwinfo-data"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libiwinfo-data",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libiwinfo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libiwinfo",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libiwinfo' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libiwinfo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libiwinfo",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libjson-script' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libjson-script"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libjson-script",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'liblucihttp-ucode' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "liblucihttp-ucode"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "liblucihttp-ucode",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'liblucihttp' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "liblucihttp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "liblucihttp",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1+ (deprecated; use LGPL-2.1-or-later)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libmnl"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libmnl",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libnl-tiny"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libnl-tiny",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libnl-tiny' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libnl-tiny"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libnl-tiny",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-3.0-with-GCC-exception (deprecated; use GPL-3.0-only WITH GCC-exception-3.1)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libpthread"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libpthread",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libpthread' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libpthread"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libpthread",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libubox' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libubox"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libubox",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libubus' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libuci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libuci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libuci' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libuci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libuci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libuclient' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libuclient"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libuclient",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libucode' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libucode"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libucode",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "libudebug"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libudebug",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libudebug' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libudebug"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libudebug",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'libustream-mbedtls' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "libustream-mbedtls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "libustream-mbedtls",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "logd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "logd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'logd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "logd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "logd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-app-firewall' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-app-firewall"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-app-firewall",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-app-package-manager' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-app-package-manager"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-app-package-manager",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-base' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-base"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-base",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-light' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-light"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-light",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-mod-admin-full' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-mod-admin-full"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-mod-admin-full",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-mod-network' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-mod-network"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-mod-network",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-mod-status' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-mod-status"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-mod-status",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-mod-system' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-mod-system"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-mod-system",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-proto-ipv6' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-proto-ipv6"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-proto-ipv6",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-proto-ppp' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-proto-ppp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-proto-ppp",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-ssl' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-ssl"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-ssl",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'luci-theme-bootstrap' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "luci-theme-bootstrap"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "luci-theme-bootstrap",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0+ (deprecated; use GPL-2.0-or-later)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "mtd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "mtd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'mtd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "mtd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "mtd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "netifd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "netifd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'netifd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "netifd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "netifd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "nftables-json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nftables-json",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'nftables-json' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "nftables-json"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "nftables-json",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "odhcp6c"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "odhcp6c",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'odhcp6c' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "odhcp6c"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "odhcp6c",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "odhcpd-ipv6only"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "odhcpd-ipv6only",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'odhcpd-ipv6only' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "odhcpd-ipv6only"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "odhcpd-ipv6only",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "openwrt-keyring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "openwrt-keyring",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'openwrt-keyring' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "openwrt-keyring"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "openwrt-keyring",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "opkg"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "opkg",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'opkg' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "opkg"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "opkg",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "procd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'procd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "procd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "procd-seccomp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd-seccomp",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'procd-seccomp' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "procd-seccomp"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd-seccomp",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "procd-ujail"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd-ujail",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'procd-ujail' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "procd-ujail"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "procd-ujail",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "px5g-mbedtls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "px5g-mbedtls",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'px5g-mbedtls' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "px5g-mbedtls"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "px5g-mbedtls",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd-mod-file' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd-mod-file"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd-mod-file",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd-mod-iwinfo' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd-mod-iwinfo"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd-mod-iwinfo",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd-mod-luci' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd-mod-luci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd-mod-luci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd-mod-rrdns' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd-mod-rrdns"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd-mod-rrdns",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'rpcd-mod-ucode' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "rpcd-mod-ucode"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "rpcd-mod-ucode",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "swconfig"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "swconfig",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'swconfig' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "swconfig"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "swconfig",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only), GPL-2.0+ (deprecated; use GPL-2.0-or-later)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "uboot-envtools"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uboot-envtools",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'uboot-envtools' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "uboot-envtools"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uboot-envtools",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "ubox"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubox",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ubox' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ubox"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubox",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "ubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ubus' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "ubusd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubusd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ubusd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ubusd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ubusd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): LGPL-2.1 (deprecated; use LGPL-2.1-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "uci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'uci' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "uci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'uclient-fetch' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "uclient-fetch"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uclient-fetch",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-fs' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-fs"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-fs",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-html' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-html"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-html",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-math' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-math"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-math",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-nl80211' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-nl80211"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-nl80211",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-rtnl' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-rtnl"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-rtnl",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-ubus' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-ubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-ubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-uci' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-uci"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-uci",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'ucode-mod-uloop' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "ucode-mod-uloop"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "ucode-mod-uloop",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'uhttpd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "uhttpd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uhttpd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'uhttpd-mod-ubus' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "uhttpd-mod-ubus"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "uhttpd-mod-ubus",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'urandom-seed' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "urandom-seed"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "urandom-seed",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "urngd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "urngd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'urngd' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "urngd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "urngd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'usign' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "usign"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "usign",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-NOT-SPDX",
+          "level": "note",
+          "message": {
+            "text": "Non-SPDX license identifier(s): GPL-2.0 (deprecated; use GPL-2.0-only)"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "wifi-scripts"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wifi-scripts",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'wifi-scripts' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "wifi-scripts"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wifi-scripts",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-IDENTIFIER",
+          "level": "warning",
+          "message": {
+            "text": "'wireless-regdb' has neither purl nor CPE, so vulnerability databases cannot be matched"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "wireless-regdb"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "wireless-regdb",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NO-HASH",
+          "level": "note",
+          "message": {
+            "text": "140/140 components declare no hash; integrity cannot be checked by consumers"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "140 components"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "140 components",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NTIA-SUPPLIER",
+          "level": "note",
+          "message": {
+            "text": "140/140 components have no supplier name"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "140 components"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "140 components",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NTIA-DEPENDENCIES",
+          "level": "warning",
+          "message": {
+            "text": "The SBOM has no dependency relationships; the image's package DB records 557 dependency edges"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "bom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NTIA-AUTHOR",
+          "level": "note",
+          "message": {
+            "text": "SBOM metadata names no author or generating tool"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "bom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-NTIA-PRIMARY",
+          "level": "note",
+          "message": {
+            "text": "SBOM metadata.component is empty: the BOM does not say which device image it describes"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "confirmed",
+            "component": "bom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNDECLARED-EMBEDDED",
+          "level": "error",
+          "message": {
+            "text": "/usr/sbin/wpad (package wpad-basic-mbedtls) statically embeds wpa_supplicant 2.12 which the SBOM does not declare"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "wpa_supplicant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/wpad",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNDECLARED-EMBEDDED",
+          "level": "error",
+          "message": {
+            "text": "/usr/sbin/dropbear (package dropbear) is expected to bundle libtomcrypt (version not embedded) which the SBOM does not declare"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "needs-review",
+            "component": "libtomcrypt"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/dropbear",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-UNDECLARED-EMBEDDED",
+          "level": "error",
+          "message": {
+            "text": "/usr/sbin/dropbear (package dropbear) is expected to bundle libtommath (version not embedded) which the SBOM does not declare"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "needs-review",
+            "component": "libtommath"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/dropbear",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-LICENSE-EVIDENCE-CONFLICT",
+          "level": "warning",
+          "message": {
+            "text": "/lib/libc.so is identified as musl (upstream license MIT) but the SBOM declares GPL-3.0-with-GCC-exception"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "needs-review",
+            "component": "libc"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/lib/libc.so",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-FILE-INTEGRITY",
+          "level": "error",
+          "message": {
+            "text": "/etc/shadow (package 'base-files') does not match the sha256 digest recorded by opkg"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "needs-review",
+            "component": "/etc/shadow"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/etc/shadow",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-FILE-INTEGRITY",
+          "level": "error",
+          "message": {
+            "text": "/etc/group (package 'base-files') does not match the sha256 digest recorded by opkg"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "needs-review",
+            "component": "/etc/group"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/etc/group",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "SBOM-FILE-INTEGRITY",
+          "level": "error",
+          "message": {
+            "text": "/etc/passwd (package 'base-files') does not match the sha256 digest recorded by opkg"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "needs-review",
+            "component": "/etc/passwd"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/etc/passwd",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-ABSENT",
+          "level": "warning",
+          "message": {
+            "text": "No CBOM was supplied although the image contains 17 algorithm(s), 121 certificate(s), 2 config(s), 6 library(s), 1 public-key(s)"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "bom"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "bom",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+          "level": "error",
+          "message": {
+            "text": "wpa_supplicant 2.12 (static) in /usr/sbin/wpad is not declared in the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "wpa_supplicant"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/wpad",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+          "level": "error",
+          "message": {
+            "text": "libtomcrypt  (static) in /usr/sbin/dropbear is not declared in the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "libtomcrypt"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/dropbear",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-UNDECLARED-CRYPTO-LIBRARY",
+          "level": "error",
+          "message": {
+            "text": "libtommath  (static) in /usr/sbin/dropbear is not declared in the SBOM"
+          },
+          "properties": {
+            "severity": "high",
+            "status": "confirmed",
+            "component": "libtommath"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/dropbear",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-CERT-EXPIRED",
+          "level": "warning",
+          "message": {
+            "text": "1 root CA certificates in the trust store are already expired"
+          },
+          "properties": {
+            "severity": "medium",
+            "status": "confirmed",
+            "component": "1 trust anchors"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "1 trust anchors",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-CERT-EXPIRES-SOON",
+          "level": "note",
+          "message": {
+            "text": "14 root CAs expire within a 5-year device support window; devices without trust-store updates will lose TLS validation"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "needs-review",
+            "component": "14 trust anchors"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "14 trust anchors",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-WEAK-SIGNATURE-HASH",
+          "level": "note",
+          "message": {
+            "text": "5 root CAs carry SHA-1 self-signatures (informational: self-signatures of trust anchors are not verified during path validation)"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "confirmed",
+            "component": "5 trust anchors"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "5 trust anchors",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+          "level": "note",
+          "message": {
+            "text": "ssh-rsa is compiled into /usr/sbin/dropbear: ssh-rsa signatures use SHA-1 (RFC 8332 recommends rsa-sha2-*). Whether it is negotiated depends on runtime configuration"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "needs-review",
+            "component": "ssh-rsa"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/sbin/dropbear",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-DEPRECATED-PRIMITIVE",
+          "level": "note",
+          "message": {
+            "text": "TLS-CBC-SHA1 is compiled into /usr/lib/libmbedtls.so.3.6.6: CBC-SHA1 cipher suites (no AEAD). Whether it is negotiated depends on runtime configuration"
+          },
+          "properties": {
+            "severity": "low",
+            "status": "needs-review",
+            "component": "TLS-CBC-SHA1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "/usr/lib/libmbedtls.so.3.6.6",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "ruleId": "CBOM-QUANTUM-VULNERABLE",
+          "level": "note",
+          "message": {
+            "text": "Quantum-vulnerable asymmetric assets: ECDSA=39, Ed25519=1, RSA=82. No post-quantum key exchange found"
+          },
+          "properties": {
+            "severity": "info",
+            "status": "confirmed",
+            "component": "inventory"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "openwrt-24.10.8-ath79-generic-tplink_archer-c7-v5-squashfs-sysupgrade.bin"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "inventory",
+                  "kind": "member"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

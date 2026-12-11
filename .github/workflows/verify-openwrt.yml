@@ -1,0 +1,47 @@
+name: verify-openwrt-sbom
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: OpenWrt release
+        default: "25.12.6"
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  tribom:
+    runs-on: ubuntu-latest
+    env:
+      REL: ${{ inputs.release || '25.12.6' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]" && pytest -q
+      - name: Fetch image and vendor SBOM (sha256-verified)
+        run: |
+          B="https://downloads.openwrt.org/releases/${REL}/targets/x86/64"
+          curl -fsSLO "$B/sha256sums"
+          IMG=$(grep -Eo "openwrt-${REL}-x86-64(-generic-targz)?-rootfs\.tar\.gz" sha256sums | head -n1)
+          curl -fsSLO "$B/$IMG"
+          curl -fsSLO "$B/openwrt-${REL}-x86-64.bom.cdx.json"
+          grep -E " \*?($IMG|openwrt-${REL}-x86-64\.bom\.cdx\.json)$" sha256sums | sha256sum -c -
+          echo "IMG=$IMG" >> "$GITHUB_ENV"
+      - name: Verify
+        run: tribom verify "$IMG" --sbom "openwrt-${REL}-x86-64.bom.cdx.json" --out out --fail-on critical
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: out/findings.sarif
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tribom-report
+          path: out/

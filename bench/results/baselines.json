@@ -1,0 +1,204 @@
+{
+  "tool_images": {
+    "syft": "anchore/syft@sha256:e97e20b6e6d1699c60296b66ab337941724f9bd06ac279d893eda89601fc4b2a",
+    "trivy": "aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+    "grype": "anchore/grype@sha256:661583704a253c0448ed63998b5ea2cd9d5a76ee71eedc4aed439b8ce3e93a1c",
+    "sbomqs": "ghcr.io/interlynk-io/sbomqs@sha256:1fc9edbbcd36ba9199d33481492b1571953f470a7afcf429c3d1440e8587a910"
+  },
+  "images": [
+    {
+      "id": "x86-64@25.12.6",
+      "syft": {
+        "ground_truth_packages": 133,
+        "tool_components": 921,
+        "matched": 133,
+        "recall": 1.0
+      },
+      "trivy": {
+        "ground_truth_packages": 133,
+        "tool_components": 0,
+        "matched": 0,
+        "recall": 0.0
+      },
+      "grype_vendor_sbom": {
+        "matches": 72702,
+        "unique_vulns": 2716,
+        "affected_components": [
+          "busybox",
+          "grub2",
+          "grub2-bios-setup",
+          "grub2-efi",
+          "kmod-crypto-crc32c",
+          "kmod-crypto-hash",
+          "kmod-fs-vfat",
+          "kmod-input-core",
+          "kmod-lib-crc-ccitt",
+          "kmod-lib-crc32c",
+          "kmod-nf-conntrack",
+          "kmod-nf-conntrack6",
+          "kmod-nf-flow",
+          "kmod-nf-log",
+          "kmod-nf-log6",
+          "kmod-nf-nat",
+          "kmod-nf-reject",
+          "kmod-nf-reject6",
+          "kmod-nfnetlink",
+          "kmod-nft-core",
+          "kmod-nft-fib",
+          "kmod-nft-nat",
+          "kmod-nft-offload",
+          "kmod-nls-base",
+          "kmod-nls-cp437",
+          "kmod-nls-iso8859-1",
+          "kmod-nls-utf8",
+          "kmod-ppp",
+          "kmod-pppoe",
+          "kmod-pppox",
+          "kmod-slhc",
+          "libblkid",
+          "libmbedtls",
+          "libsmartcols",
+          "libuuid",
+          "partx-utils",
+          "zlib"
+        ],
+        "by_severity": {
+          "Critical": 2349,
+          "High": 16685,
+          "Medium": 8033,
+          "Unknown": 45495,
+          "Low": 140
+        }
+      },
+      "grype_tribom_sbom": {
+        "matches": 2765,
+        "unique_vulns": 2719,
+        "affected_components": [
+          "busybox",
+          "grub2",
+          "grub2-bios-setup",
+          "grub2-efi",
+          "kernel",
+          "libblkid1",
+          "libc",
+          "libmbedtls21",
+          "libsmartcols1",
+          "libuuid1",
+          "partx-utils",
+          "zlib"
+        ],
+        "by_severity": {
+          "Critical": 87,
+          "High": 645,
+          "Medium": 338,
+          "Unknown": 1685,
+          "Low": 10
+        }
+      },
+      "sbomqs_vendor": {
+        "avg_score": 3.252690100430416,
+        "grade": "F",
+        "num_components": 136,
+        "sbomqs_version": "v2.1.4"
+      },
+      "sbomqs_tribom": {
+        "avg_score": 5.262970783418081,
+        "grade": "D",
+        "num_components": 283,
+        "sbomqs_version": "v2.1.4"
+      }
+    },
+    {
+      "id": "ramips-netgear_r6220@25.12.6",
+      "syft": {
+        "ground_truth_packages": 153,
+        "tool_components": 1109,
+        "matched": 153,
+        "recall": 1.0
+      },
+      "trivy": {
+        "ground_truth_packages": 153,
+        "tool_components": 0,
+        "matched": 0,
+        "recall": 0.0
+      },
+      "grype_vendor_sbom": {
+        "matches": 83395,
+        "unique_vulns": 2695,
+        "affected_components": [
+          "busybox",
+          "kmod-crypto-aead",
+          "kmod-crypto-authenc",
+          "kmod-crypto-crc32c",
+          "kmod-crypto-des",
+          "kmod-crypto-hash",
+          "kmod-crypto-hw-eip93",
+          "kmod-crypto-manager",
+          "kmod-crypto-md5",
+          "kmod-crypto-null",
+          "kmod-crypto-sha1",
+          "kmod-crypto-sha256",
+          "kmod-leds-gpio",
+          "kmod-lib-crc-ccitt",
+          "kmod-lib-crc32c",
+          "kmod-nf-conntrack",
+          "kmod-nf-conntrack6",
+          "kmod-nf-flow",
+          "kmod-nf-log",
+          "kmod-nf-log6",
+          "kmod-nf-nat",
+          "kmod-nf-reject",
+          "kmod-nf-reject6",
+          "kmod-nfnetlink",
+          "kmod-nft-core",
+          "kmod-nft-fib",
+          "kmod-nft-nat",
+          "kmod-nft-offload",
+          "kmod-ppp",
+          "kmod-pppoe",
+          "kmod-pppox",
+          "kmod-slhc",
+          "libmbedtls",
+          "zlib"
+        ],
+        "by_severity": {
+          "Critical": 2697,
+          "High": 19127,
+          "Medium": 9179,
+          "Unknown": 52235,
+          "Low": 157
+        }
+      },
+      "grype_tribom_sbom": {
+        "matches": 2698,
+        "unique_vulns": 2698,
+        "affected_components": [
+          "busybox",
+          "kernel",
+          "libc",
+          "libmbedtls21",
+          "zlib"
+        ],
+        "by_severity": {
+          "Critical": 87,
+          "High": 619,
+          "Medium": 300,
+          "Unknown": 1685,
+          "Low": 7
+        }
+      },
+      "sbomqs_vendor": {
+        "avg_score": 3.2089587242026263,
+        "grade": "F",
+        "num_components": 130,
+        "sbomqs_version": "v2.1.4"
+      },
+      "sbomqs_tribom": {
+        "avg_score": 5.268553179993825,
+        "grade": "D",
+        "num_components": 316,
+        "sbomqs_version": "v2.1.4"
+      }
+    }
+  ]
+}

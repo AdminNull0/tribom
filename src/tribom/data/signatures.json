@@ -1,0 +1,50 @@
+{
+  "_comment": "Binary evidence signatures. 'identify' (bytes regex) and/or 'path' (file-path regex) decide presence; 'version' (bytes regex, group 1) or the 'path' group 1 give the version; 'regex' is a shorthand for identify+version in one pattern. 'license' is the upstream license used for license-evidence checks; 'crypto': true marks cryptographic code for the CBOM. 'embed_rules' describe components an upstream project bundles into its binary unless it links them dynamically. See docs/EXTENDING.md.",
+  "signatures": [
+    {"component": "busybox", "regex": "BusyBox v(\\d+\\.\\d+\\.\\d+)", "license": "GPL-2.0-only", "cpe": "cpe:2.3:a:busybox:busybox:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/busybox@{version}"},
+    {"component": "dropbear", "identify": "dropbear\\.pid|Dropbear SSH|dropbearkey", "version": "\\x00(20\\d\\d\\.\\d{2,3})\\x00", "license": "MIT", "cpe": "cpe:2.3:a:dropbear_ssh_project:dropbear_ssh:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/dropbear@{version}", "crypto": true},
+    {"component": "libtomcrypt", "regex": "LibTomCrypt (\\d+\\.\\d+(?:\\.\\d+)?)", "license": "Unlicense OR WTFPL", "cpe": "cpe:2.3:a:libtom:libtomcrypt:{version}:*:*:*:*:*:*:*", "purl": "pkg:github/libtom/libtomcrypt@{version}", "crypto": true},
+    {"component": "libtommath", "regex": "LibTomMath v?(\\d+\\.\\d+(?:\\.\\d+)?)", "license": "Unlicense", "cpe": "cpe:2.3:a:libtom:libtommath:{version}:*:*:*:*:*:*:*", "purl": "pkg:github/libtom/libtommath@{version}", "crypto": true},
+    {"component": "mbedtls", "identify": "[Mm]bed ?TLS \\d+\\.\\d+\\.\\d+", "version": "[Mm]bed ?TLS (\\d+\\.\\d+\\.\\d+)", "path": "/libmbed(?:tls|crypto|x509)\\.so\\.(\\d+\\.\\d+\\.\\d+)$", "license": "Apache-2.0 OR GPL-2.0-or-later", "cpe": "cpe:2.3:a:arm:mbed_tls:{version}:*:*:*:*:*:*:*", "purl": "pkg:github/Mbed-TLS/mbedtls@{version}", "crypto": true},
+    {"component": "openssl", "regex": "OpenSSL (\\d+\\.\\d+\\.\\d+[a-z]?) ", "path": "/lib(?:crypto|ssl)\\.so\\.(\\d+(?:\\.\\d+)*)$", "license": "Apache-2.0", "cpe": "cpe:2.3:a:openssl:openssl:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/openssl@{version}", "crypto": true},
+    {"component": "wolfssl", "identify": "wolfSSL", "version": "wolfSSL[ _/]v?(\\d+\\.\\d+\\.\\d+)", "path": "/libwolfssl\\.so\\.(\\d+(?:\\.\\d+)*)", "license": "GPL-3.0-or-later", "cpe": "cpe:2.3:a:wolfssl:wolfssl:{version}:*:*:*:*:*:*:*", "purl": "pkg:github/wolfSSL/wolfssl@{version}", "crypto": true},
+    {"component": "musl", "identify": "musl libc \\(", "license": "MIT", "cpe": "cpe:2.3:a:musl-libc:musl:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/musl@{version}"},
+    {"component": "zlib", "regex": "(?:in|de)flate (\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?) Copyright", "license": "Zlib", "cpe": "cpe:2.3:a:zlib:zlib:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/zlib@{version}"},
+    {"component": "dnsmasq", "identify": "dnsmasq-\\d|Dnsmasq version", "version": "dnsmasq-(\\d+\\.\\d+(?:\\.\\d+)?)", "license": "GPL-2.0-only OR GPL-3.0-only", "cpe": "cpe:2.3:a:thekelleys:dnsmasq:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/dnsmasq@{version}"},
+    {"component": "pppd", "regex": "pppd version (\\d+\\.\\d+\\.\\d+)", "license": "BSD-4-Clause", "cpe": "cpe:2.3:a:point-to-point_protocol_project:point-to-point_protocol:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/ppp@{version}"},
+    {"component": "nftables", "regex": "nftables v(\\d+\\.\\d+\\.\\d+)", "license": "GPL-2.0-only", "cpe": "cpe:2.3:a:netfilter:nftables:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/nftables@{version}"},
+    {"component": "lua", "regex": "Lua (5\\.\\d\\.\\d)", "license": "MIT", "cpe": "cpe:2.3:a:lua:lua:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/lua@{version}"},
+    {"component": "hostapd", "regex": "hostapd v(\\d+\\.\\d+(?:\\.\\d+)?)", "license": "BSD-3-Clause", "cpe": "cpe:2.3:a:w1.fi:hostapd:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/hostapd@{version}", "crypto": true},
+    {"component": "wpa_supplicant", "regex": "wpa_supplicant v(\\d+\\.\\d+(?:\\.\\d+)?)", "license": "BSD-3-Clause", "cpe": "cpe:2.3:a:w1.fi:wpa_supplicant:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/wpa_supplicant@{version}", "crypto": true},
+    {"component": "curl", "regex": "libcurl/(\\d+\\.\\d+\\.\\d+)", "license": "curl", "cpe": "cpe:2.3:a:haxx:curl:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/curl@{version}"},
+    {"component": "sqlite", "regex": "SQLite version (\\d+\\.\\d+\\.\\d+)", "license": "blessing", "cpe": "cpe:2.3:a:sqlite:sqlite:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/sqlite@{version}"},
+    {"component": "linux-kernel", "regex": "vermagic=(\\d+\\.\\d+\\.\\d+)", "license": "GPL-2.0-only", "cpe": "cpe:2.3:o:linux:linux_kernel:{version}:*:*:*:*:*:*:*", "purl": "pkg:generic/linux@{version}"}
+  ],
+  "embed_rules": [
+    {"host": "dropbear", "embeds": ["libtomcrypt", "libtommath"], "unless_needed": ["libtomcrypt", "libtommath"],
+     "reason": "Upstream Dropbear bundles LibTomCrypt and LibTomMath (libtomcrypt/, libtommath/) and links them statically unless built with --disable-bundled-libtom, in which case the binary carries DT_NEEDED entries for them."}
+  ],
+  "known_component_aliases": {
+    "libc": "musl",
+    "kernel": "linux-kernel",
+    "libmbedtls": "mbedtls",
+    "ppp": "pppd",
+    "nftables-json": "nftables",
+    "nftables-nojson": "nftables",
+    "libopenssl": "openssl",
+    "libwolfssl": "wolfssl",
+    "libustream-wolfssl": "wolfssl",
+    "wpad-basic-mbedtls": "hostapd",
+    "wpad-basic-wolfssl": "hostapd",
+    "wpad-basic-openssl": "hostapd",
+    "wpad-mbedtls": "hostapd",
+    "liblua": "lua",
+    "libcurl": "curl",
+    "libsqlite3": "sqlite",
+    "linux": "linux-kernel",
+    "linux_kernel": "linux-kernel",
+    "mbed_tls": "mbedtls",
+    "dropbear_ssh": "dropbear",
+    "point-to-point_protocol": "pppd"
+  }
+}
