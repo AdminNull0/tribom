@@ -25,7 +25,7 @@ declared BOMs ───► CycloneDX 1.4–1.6 / SPDX 2.3 loader ─┘
 | BOM | Rules (see `src/tribom/findings.py`) |
 |---|---|
 | SBOM | missing component, phantom component, unverifiable-from-image component, version mismatch (package DB), version mismatch (binary signature), undeclared statically-embedded component, undeclared dependency edge, license mismatch, license conflict with the identified upstream project, missing / non-SPDX license, no purl/CPE, NTIA minimum elements (hash, supplier, dependencies, author, primary component), file-integrity mismatch vs package-manager digests, unowned executables |
-| CBOM | CBOM absent, crypto library not declared in the SBOM (cross-BOM), undeclared / phantom crypto asset, deprecated primitive compiled in, weak key size, SHA-1/MD5 certificate signature, expired / soon-expiring / not-yet-valid certificate, self-signed leaf, hard-coded private key, post-quantum readiness inventory |
+| CBOM | CBOM absent, crypto library not declared in the SBOM (cross-BOM), undeclared / phantom crypto asset, deprecated primitive compiled in, weak key size, SHA-1/MD5 certificate signature, expired / soon-expiring certificate, self-signed leaf, hard-coded private key, post-quantum readiness inventory |
 | AI-BOM | undeclared model, phantom model, model metadata missing (hash, version, license, model card, supplier), hash mismatch, undeclared AI runtime, model format without a compatible runtime |
 
 Every finding has a **status**: `confirmed` (proven from image evidence), `needs-review` (strong signal that a
